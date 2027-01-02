@@ -347,7 +347,7 @@ This works for the other asset classes too, such as the ETFs or cryptocurrencies
 
 ### Reading the Files Directly
 
-The database is a set of files that any program can read. The folder [`database`](database) has the CSV files per exchange, and [`compression`](compression) one compressed CSV per asset class:
+The database is a set of files that any program can read. The folder [`database`](https://github.com/JerBouma/FinanceDatabase/tree/main/database) has the CSV files per exchange, and [`compression`](https://github.com/JerBouma/FinanceDatabase/tree/main/compression) one compressed CSV per asset class:
 
 ```python
 import pandas as pd
@@ -461,7 +461,7 @@ First of all, thank you for taking the time to contribute (or at least read the 
 
 ___
 
-<b><div align="center">Find the Contributing Guidelines <a href="/CONTRIBUTING.md">here</a>.</div></b>
+<b><div align="center">Find the Contributing Guidelines <a href="https://github.com/JerBouma/FinanceDatabase/blob/main/CONTRIBUTING.md">here</a>.</div></b>
 ___
 
 The FinanceDatabase serves the role of providing anyone with any type of financial product categorization entirely for free. To achieve this, it relies on community involvement to add, edit and remove tickers over time. This is made easy enough that anyone, even those with a lack of coding experience, can contribute because of the use of CSV files that can be manually edited with ease.
