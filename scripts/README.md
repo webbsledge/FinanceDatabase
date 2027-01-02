@@ -32,9 +32,9 @@ introduction, then a `## Package` section (and other `## ` sections as needed).
 
 `.github/workflows/release.yml` checks an open release PR as a dry run. Once it is merged and
 the "release" environment approves it, the workflow uploads the package to PyPI, creates the
-tag `X.Y.Z` and the release "FinanceDatabase X.Y.Z" with `financedatabase.mcpb`, and publishes
-`server.json` to the MCP Registry (`mcp_registry.yml`). A re-run continues where a failed one
-stopped. The hosted MCP server is redeployed separately.
+tag `X.Y.Z` and the release "FinanceDatabase X.Y.Z" with `financedatabase.mcpb`. A re-run
+continues where a failed one stopped. `mcp_registry.yml` publishes `server.json` to the MCP
+Registry and only runs when started by hand. The hosted MCP server is redeployed separately.
 
 ## Robustness
 

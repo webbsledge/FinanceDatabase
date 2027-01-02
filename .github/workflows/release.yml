@@ -6,7 +6,6 @@ name: Release
 #    builds the package and financedatabase.mcpb. On an open release PR this is a dry run.
 # 2. Publish: after an approval on the "release" environment, uploads to PyPI, then creates
 #    the tag X.Y.Z and the release "FinanceDatabase X.Y.Z" (the PR description) with the bundle.
-# 3. MCP Registry: publishes server.json.
 # Every step skips what already exists, so a re-run continues where a failed run stopped.
 on:
   pull_request:
@@ -122,7 +121,7 @@ jobs:
           UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
         run: uv publish --trusted-publishing never --check-url https://pypi.org/simple/ dist/package/*
 
-      # The bundle and the MCP Registry point at this version, so wait until PyPI serves it.
+      # The bundle points at this version, so wait until PyPI serves it.
       - name: Wait for the version on PyPI
         run: |
           for attempt in $(seq 1 60); do
@@ -147,15 +146,3 @@ jobs:
               --notes-file release-notes.md \
               --latest
           fi
-
-  mcp-registry:
-    name: MCP Registry
-    needs: [prepare, publish]
-    # A release created with the workflow token doesn't start other workflows, so the
-    # registry workflow is called from here.
-    uses: ./.github/workflows/mcp_registry.yml
-    with:
-      ref: ${{ needs.prepare.outputs.version }}
-    permissions:
-      contents: read
-      id-token: write
